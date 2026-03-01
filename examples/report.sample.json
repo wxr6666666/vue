@@ -1,0 +1,163 @@
+{
+  "repo_path": "C:/Users/86155/Desktop/msra/vue-element-admin",
+  "image_name": "my-vue",
+  "container_name": "my-vue-container",
+  "dockerfile_generated": true,
+  "image_built": true,
+  "container_running": true,
+  "url_accessible": true,
+  "tests_passed": true,
+  "fix_rounds_used": 1,
+  "fixes_applied": [
+    {
+      "error_type": "node_version_incompatible",
+      "change": "Switched Node version from 18 to 16",
+      "reason": "Detected Node compatibility error in logs."
+    }
+  ],
+  "attempts": [
+    {
+      "attempt_no": 1,
+      "dockerfile": {
+        "success": true,
+        "dockerfile_path": "C:/Users/86155/Desktop/msra/vue-element-admin/Dockerfile.agent",
+        "node_version": "18",
+        "content": "FROM node:18-bullseye\\n...",
+        "decisions": [],
+        "warnings": [],
+        "error": null
+      },
+      "build_result": {
+        "command": [
+          "docker",
+          "build",
+          "-t",
+          "my-vue",
+          "-f",
+          "C:/Users/86155/Desktop/msra/vue-element-admin/Dockerfile.agent",
+          "."
+        ],
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "npm ERR! not compatible with your version of node",
+        "duration_sec": 41.2,
+        "timed_out": false,
+        "error": null
+      },
+      "run_result": null,
+      "health_result": {
+        "success": false,
+        "url": "http://localhost:9528",
+        "status_code": null,
+        "attempts": 0,
+        "elapsed_sec": 0.0,
+        "error": "Skipped health check because docker build failed.",
+        "response_snippet": null
+      },
+      "test_result": {
+        "success": false,
+        "command": "npx jest tests/unit/utils/validate.spec.js",
+        "stdout": "",
+        "stderr": "",
+        "exit_code": 1,
+        "duration_sec": 0.0,
+        "error": "Skipped tests because docker build failed."
+      },
+      "container_running": false,
+      "container_logs": "",
+      "error_analysis": {
+        "stage": "build",
+        "detected_types": [
+          "node_version_incompatible",
+          "npm_install_failed",
+          "health_check_failed"
+        ],
+        "primary_type": "node_version_incompatible",
+        "evidence": [
+          "not compatible with your version of node",
+          "npm ERR!",
+          "HTTP health check did not pass."
+        ],
+        "summary": "Stage=build, primary_error=node_version_incompatible"
+      },
+      "fixes": [
+        {
+          "error_type": "node_version_incompatible",
+          "change": "Switched Node version from 18 to 16",
+          "reason": "Detected Node compatibility error in logs."
+        }
+      ]
+    },
+    {
+      "attempt_no": 2,
+      "dockerfile": {
+        "success": true,
+        "dockerfile_path": "C:/Users/86155/Desktop/msra/vue-element-admin/Dockerfile.agent",
+        "node_version": "16",
+        "content": "FROM node:16-bullseye\\n...",
+        "decisions": [],
+        "warnings": [],
+        "error": null
+      },
+      "build_result": {
+        "command": [
+          "docker",
+          "build",
+          "-t",
+          "my-vue",
+          "-f",
+          "C:/Users/86155/Desktop/msra/vue-element-admin/Dockerfile.agent",
+          "."
+        ],
+        "exit_code": 0,
+        "stdout": "Successfully built image",
+        "stderr": "",
+        "duration_sec": 60.0,
+        "timed_out": false,
+        "error": null
+      },
+      "run_result": {
+        "command": [
+          "docker",
+          "run",
+          "-d",
+          "--name",
+          "my-vue-container",
+          "-p",
+          "9528:9528",
+          "my-vue"
+        ],
+        "exit_code": 0,
+        "stdout": "ab12cd34ef56",
+        "stderr": "",
+        "duration_sec": 1.0,
+        "timed_out": false,
+        "error": null
+      },
+      "health_result": {
+        "success": true,
+        "url": "http://localhost:9528",
+        "status_code": 200,
+        "attempts": 8,
+        "elapsed_sec": 24.5,
+        "error": null,
+        "response_snippet": "<!doctype html>..."
+      },
+      "test_result": {
+        "success": true,
+        "command": "npx jest tests/unit/utils/validate.spec.js",
+        "stdout": "PASS tests/unit/utils/validate.spec.js",
+        "stderr": "",
+        "exit_code": 0,
+        "duration_sec": 5.2,
+        "error": null
+      },
+      "container_running": true,
+      "container_logs": "App running at:\\n- Local: http://localhost:9528/",
+      "error_analysis": null,
+      "fixes": []
+    }
+  ],
+  "final_error_types": [],
+  "failure_reason": null
+}

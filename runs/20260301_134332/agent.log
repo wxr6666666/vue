@@ -1,0 +1,5 @@
+2026-03-01 13:43:32,273 | INFO | repo_dev_agent | Run started. repo=C:\Users\86155\Desktop\msra\vue-element-admin
+2026-03-01 13:43:32,273 | INFO | repo_dev_agent | Logs: C:\Users\86155\Desktop\msra\repo-development-agent\runs\20260301_134332\agent.log
+2026-03-01 13:43:32,273 | DEBUG | repo_dev_agent | Executing command: docker --version
+2026-03-01 13:43:32,281 | INFO | repo_dev_agent | Report written to C:\Users\86155\Desktop\msra\repo-development-agent\runs\20260301_134332\report.json
+2026-03-01 13:43:32,283 | INFO | repo_dev_agent | Report written to C:\Users\86155\Desktop\msra\repo-development-agent\report.json

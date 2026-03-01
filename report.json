@@ -1,0 +1,17 @@
+{
+  "repo_path": "C:\\Users\\86155\\Desktop\\msra\\vue-element-admin",
+  "image_name": "my-vue",
+  "container_name": "my-vue-container",
+  "dockerfile_generated": false,
+  "image_built": false,
+  "container_running": false,
+  "url_accessible": false,
+  "tests_passed": false,
+  "fix_rounds_used": 0,
+  "fixes_applied": [],
+  "attempts": [],
+  "final_error_types": [
+    "unknown"
+  ],
+  "failure_reason": "Docker CLI is unavailable. Please install/start Docker."
+}
